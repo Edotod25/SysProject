@@ -1,4 +1,4 @@
-# Traccia ufficiale (durata massima: 6 ore)
+# Traccia ufficiale (durata massima: 5 ore)
 
 ## Scenario
 Completare il progetto **CourseHub**, una piattaforma semplice per gestire:
@@ -14,7 +14,7 @@ Completare il progetto **CourseHub**, una piattaforma semplice per gestire:
 - Linguaggio: Java 17+
 - Framework: Spring Boot
 - DB: H2 (modalità Oracle)
-- Tempo massimo: 6 ore
+- Tempo massimo: 5 ore
 - NON E' AMMESSO l'utilizzo di AI o LLM (ChatGPT, Claude, Gemini, ecc...)
 
 ## Copertura argomenti
