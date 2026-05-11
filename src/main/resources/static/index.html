@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseHub Control Panel - Studente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="errorContainer" class="error-container"></div>
+    <header class="hero">
+        <div>
+            <h1>CourseHub Control Panel</h1>
+            <p>Dashboard quasi completa per testare e validare gli endpoint backend.</p>
+        </div>
+        <button id="refreshAllBtn" class="btn btn-primary">Aggiorna tutto</button>
+    </header>
+
+    <main class="layout">
+        <section class="card">
+            <h2>Dashboard</h2>
+            <div id="summaryCards" class="kpi-grid"></div>
+        </section>
+
+        <section class="card">
+            <h2>Studenti</h2>
+            <form id="studentForm" class="inline-form">
+                <input type="text" id="studentName" placeholder="Nome completo" required>
+                <input type="email" id="studentEmail" placeholder="Email" required>
+                <button type="submit" class="btn btn-primary">Crea</button>
+            </form>
+            <div class="actions">
+                <button id="loadStudentsBtn" class="btn">Tutti</button>
+                <button id="loadActiveStudentsBtn" class="btn">Solo attivi</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Attivo</th>
+                            <th>Azione</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Corsi</h2>
+            <form id="courseForm" class="inline-form">
+                <input type="text" id="courseTitle" placeholder="Titolo corso" required>
+                <input type="text" id="courseCategory" placeholder="Categoria" required>
+                <input type="number" id="courseSeats" placeholder="Posti" min="1" required>
+                <button type="submit" class="btn btn-primary">Crea</button>
+            </form>
+            <div class="actions">
+                <button id="loadCoursesBtn" class="btn">Tutti</button>
+                <button id="loadActiveCoursesBtn" class="btn">Solo attivi</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Titolo</th>
+                            <th>Categoria</th>
+                            <th>Posti</th>
+                            <th>Attivo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesTbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Iscrizioni</h2>
+            <form id="enrollmentForm" class="inline-form">
+                <input type="number" id="studentId" placeholder="Student ID" required>
+                <input type="number" id="courseId" placeholder="Course ID" required>
+                <button type="submit" class="btn btn-primary">Iscrivi</button>
+            </form>
+            <div class="inline-form">
+                <input type="number" id="filterStudentId" placeholder="Filtra per studentId">
+                <button id="filterByStudentBtn" class="btn">Filtra</button>
+                <input type="number" id="filterCourseId" placeholder="Filtra per courseId">
+                <button id="filterByCourseBtn" class="btn">Filtra</button>
+                <button id="loadEnrollmentsBtn" class="btn">Reset</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Studente</th>
+                            <th>Corso</th>
+                            <th>Stato</th>
+                            <th>Data</th>
+                            <th>Azione</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enrollmentsTbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Log operativo</h2>
+            <pre id="logOutput" class="output"></pre>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
