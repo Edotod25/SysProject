@@ -3,7 +3,9 @@ package com.sistinf.coursehub.repository;
 import com.sistinf.coursehub.model.Student;
 
 import javax.sql.DataSource;
+import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,24 +16,187 @@ public class StudentRepository {
         this.dataSource = dataSource;
     }
 
-    /* TODO Step-by-step: SELECT studenti ordinati */
-    public List<Student> findAllOrdered() { throw new UnsupportedOperationException("TODO"); }
+    /* TODO Step-by-step: SELECT studenti ordinati per id*/
+    public List<Student> findAllOrdered() {
 
-    /* TODO Step-by-step: SELECT studenti attivi ordinati */
-    public List<Student> findActiveOrdered() { throw new UnsupportedOperationException("TODO"); }
+        String sql = "SELECT * FROM student ORDER BY id";
+        List<Student> students = new ArrayList<>();
+
+        try {
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Student student = new Student();
+
+                student.setId(rs.getLong("id"));
+                student.setFullName(rs.getString("full_name"));
+                student.setEmail(rs.getString("email"));
+                student.setEnrollmentDate(rs.getDate("enrollment_date").toLocalDate());
+                student.setActive(rs.getBoolean("status"));
+
+                students.add(student);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return students;
+    }
+
+    /* TODO Step-by-step: SELECT studenti attivi ordinati per id */
+    public List<Student> findActiveOrdered() {
+
+        String sql = "SELECT * FROM student WHERE status = TRUE ORDER BY id";
+        List<Student> students = new ArrayList<>();
+
+        try {
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Student student = new Student();
+
+                student.setId(rs.getLong("id"));
+                student.setFullName(rs.getString("full_name"));
+                student.setEmail(rs.getString("email"));
+                student.setEnrollmentDate(rs.getDate("enrollment_date").toLocalDate());
+                student.setActive(rs.getBoolean("status"));
+
+                students.add(student);;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return students;
+    }
 
     /* TODO Step-by-step: SELECT studente per id */
-    public Optional<Student> findById(Long id) { throw new UnsupportedOperationException("TODO"); }
+    public Optional<Student> findById(Long id) {
+
+        String sql = "SELECT * FROM student WHERE id = ?";
+
+        try {
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setLong(1, id);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Student student = new Student();
+
+                student.setId(rs.getLong("id"));
+                student.setFullName(rs.getString("full_name"));
+                student.setEmail(rs.getString("email"));
+                student.setEnrollmentDate(rs.getDate("enrollment_date").toLocalDate());
+                student.setActive(rs.getBoolean("status"));
+
+                return Optional.of(student);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return Optional.empty();
+    }
 
     /* TODO Step-by-step: INSERT studente con chiave generata */
-    public Student insert(String fullName, String email, LocalDate enrollmentDate, boolean active) { throw new UnsupportedOperationException("TODO"); }
+    public Student insert(String fullName, String email, LocalDate enrollmentDate, boolean active) {
+
+        String sql = "INSERT INTO student VALUES (?, ?, ?, ?)";
+
+        try {
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+
+            ps.setString(1, fullName);
+            ps.setString(2, email);
+            ps.setDate(3, new java.sql.Date(System.currentTimeMillis()));
+            ps.setBoolean(4, active);
+            ps.setDate(5, new java.sql.Date(System.currentTimeMillis()));
+            ps.executeUpdate();
+
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) {
+                Long id = rs.getLong(1);
+                return new Student(id, fullName, email, enrollmentDate, active);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        throw new RuntimeException("Errore inserimento nel DB");
+    }
 
     /* TODO Step-by-step: UPDATE active per id */
-    public Student updateActive(Long id, boolean active) { throw new UnsupportedOperationException("TODO"); }
+    public Student updateActive(Long id, boolean active) {
+
+        String sql = "UPDATE student SET status = ? WHERE id = ?";
+
+        try {
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+
+            ps.setBoolean(1, active);
+            ps.setLong(2, id);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return findById(id).isPresent() ? findById(id).get() : null;
+
+    }
 
     /* TODO Step-by-step: COUNT studenti */
-    public long countAll() { throw new UnsupportedOperationException("TODO"); }
+    public long countAll() {
+
+        String sql = "SELECT COUNT(*) FROM student";
+
+        try {
+
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getLong(1);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return 0;
+    }
 
     /* TODO Step-by-step: COUNT studenti attivi */
-    public long countActive() { throw new UnsupportedOperationException("TODO"); }
+    public long countActive() {
+
+        String sql = "SELECT COUNT(*) FROM student WHERE status = TRUE";
+
+        try {
+
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getLong(1);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return 0;
+    }
 }
