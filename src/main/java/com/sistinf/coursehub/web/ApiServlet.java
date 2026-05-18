@@ -130,20 +130,6 @@ public class ApiServlet extends HttpServlet {
             return;
         }
 
-        if ("GET".equals(method) && "/reports/course-load".equals(path)) {
-            int min = 0;
-            String minParam = req.getParameter("min");
-            if (minParam != null && !minParam.isBlank()) {
-                min = Integer.parseInt(minParam);
-            }
-            writeJson(resp, 200, reportController.courseLoad(min));
-            return;
-        }
-        if ("GET".equals(method) && "/reports/student-recap".equals(path)) {
-            writeJson(resp, 200, reportController.studentRecap());
-            return;
-        }
-
         throw new ApiException(404, "Not Found", "Endpoint non trovato: " + method + " " + path);
     }
 

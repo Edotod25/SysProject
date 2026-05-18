@@ -17,5 +17,16 @@ public class DashboardController {
     }
 
     /* TODO Step-by-step: GET /api/dashboard/summary con count dai service */
-    public DashboardSummaryResponse summary() { throw new UnsupportedOperationException("TODO"); }
+    public DashboardSummaryResponse summary() {
+
+        return new DashboardSummaryResponse(
+                studentService.countAll(),
+                studentService.countActive(),
+                courseService.countAll(),
+                courseService.countActive(),
+                enrollmentService.countAll(),
+                enrollmentService.countActive()
+                );
+
+    }
 }

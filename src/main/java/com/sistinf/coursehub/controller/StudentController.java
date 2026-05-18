@@ -14,17 +14,37 @@ public class StudentController {
     }
 
     /* TODO Step-by-step: GET /api/students */
-    public List<Student> all() { throw new UnsupportedOperationException("TODO"); }
+    public List<Student> all() {
+
+        return studentService.getAll();
+
+    }
 
     /* TODO Step-by-step: GET /api/students/active */
-    public List<Student> active() { throw new UnsupportedOperationException("TODO"); }
+    public List<Student> active() {
+
+        return studentService.getActive();
+
+    }
 
     /* TODO Step-by-step: GET /api/students/{id} */
-    public Student byId(Long id) { throw new UnsupportedOperationException("TODO"); }
+    public Student byId(Long id) {
+
+        return studentService.findById(id);
+
+    }
 
     /* TODO Step-by-step: POST /api/students */
-    public Student create(StudentRequest request) { throw new UnsupportedOperationException("TODO"); }
+    public Student create(StudentRequest request) {
+
+        return studentService.create(request);
+
+    }
 
     /* TODO Step-by-step: PATCH /api/students/{id}/disable */
-    public Student disable(Long id) { throw new UnsupportedOperationException("TODO"); }
+    public Student disable(Long id) {
+
+        return studentService.disable(id);
+
+    }
 }
