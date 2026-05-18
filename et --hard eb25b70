@@ -1,0 +1,18 @@
+[33mae337d7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mtoderi-edoardo[m[33m)[m HEAD@{0}: reset: moving to HEAD~1
+[33m4360f01[m[33m ([m[1;31morigin/zashev-venelin[m[33m, [m[1;31morigin/vendetti-andrea[m[33m, [m[1;31morigin/serafini-davide[m[33m, [m[1;31morigin/precilla-johnpaul[m[33m, [m[1;31morigin/palacpac-hensongacia[m[33m, [m[1;31morigin/migliorelli-matteo[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/ignat-razvanmihai[m[33m, [m[1;31morigin/alteri-tommaso[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{1}: reset: moving to origin/main
+[33meb25b70[m HEAD@{2}: reset: moving to HEAD
+[33meb25b70[m HEAD@{3}: commit: Fix vari
+[33m73bf57c[m HEAD@{4}: commit: DashboardController
+[33m0e95188[m HEAD@{5}: commit: Controller
+[33m5bf1cb0[m HEAD@{6}: commit: EnrollmentService
+[33mb5451db[m HEAD@{7}: commit (amend): Varie
+[33mbd12345[m HEAD@{8}: commit: Varie
+[33mc1ef10e[m HEAD@{9}: commit: Request
+[33m8c90c7a[m HEAD@{10}: commit: Service (tranne Enrollement)
+[33m1858146[m HEAD@{11}: commit: Altre modifiche ai Modelli
+[33m298e016[m HEAD@{12}: commit: Repository Classes
+[33mc6614e8[m HEAD@{13}: commit: Jsons
+[33mb40d4ae[m HEAD@{14}: commit: Exceptions
+[33md0d6b62[m HEAD@{15}: commit: Modifiche Classi "model"
+[33mfd4d346[m[33m ([m[1;31morigin/chicca-robertabenedetta[m[33m, [m[1;32mmain[m[33m)[m HEAD@{16}: checkout: moving from main to toderi-edoardo
+[33mfd4d346[m[33m ([m[1;31morigin/chicca-robertabenedetta[m[33m, [m[1;32mmain[m[33m)[m HEAD@{17}: clone: from https://github.com/Trandev01/CourseHub
