@@ -8,6 +8,16 @@
     --primary-dark: #084fb0;
 }
 
+body.dark-mode {
+    --bg: #232d3a;
+    --ink: #e0e0e0;
+    --muted: #a0a0a0;
+    --card: #2d3847;
+    --line: #3d4855;
+    --primary: #0b66e6;
+    --primary-dark: #084fb0;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -22,6 +32,13 @@ body {
         var(--bg);
 }
 
+body.dark-mode {
+    background:
+            radial-gradient(circle at 10% 0%, #2d3d50, transparent 35%),
+            radial-gradient(circle at 90% 0%, #232d3a, transparent 30%),
+            var(--bg);
+}
+
 .hero {
     display: flex;
     justify-content: space-between;
@@ -30,6 +47,11 @@ body {
     padding: 1.25rem;
     background: linear-gradient(120deg, #ffffff, #edf4ff);
     border-bottom: 1px solid var(--line);
+}
+
+body.dark-mode .hero {
+    background: linear-gradient(120deg, #2d3847, #232d3a);
+    border-bottom-color: var(--line);
 }
 
 .hero h1 {
@@ -73,6 +95,11 @@ body {
     padding: .65rem;
 }
 
+body.dark-mode .kpi {
+    background: #1f2d42;
+    border-color: var(--line);
+}
+
 .kpi .label {
     display: block;
     font-size: .8rem;
@@ -99,6 +126,16 @@ input {
     min-width: 120px;
 }
 
+body.dark-mode input {
+    background: #1f2d42;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+body.dark-mode input::placeholder {
+    color: var(--muted);
+}
+
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -117,6 +154,16 @@ input {
 
 .btn:hover {
     background: #eef4ff;
+}
+
+body.dark-mode .btn {
+    background: #2a3a52;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+body.dark-mode .btn:hover {
+    background: #35475a;
 }
 
 .btn-primary {
@@ -156,6 +203,10 @@ thead th {
     z-index: 1;
 }
 
+body.dark-mode thead th {
+    background: #1f2d42;
+}
+
 .output {
     min-height: 180px;
     max-height: 260px;
@@ -166,6 +217,11 @@ thead th {
     border-radius: 10px;
     font-size: .8rem;
     white-space: pre-wrap;
+}
+
+body.dark-mode .output {
+    background: #0f1728;
+    color: #c8f0ff;
 }
 
 @media (max-width: 980px) {
@@ -214,5 +270,107 @@ thead th {
     cursor: pointer;
     margin-left: 15px;
     line-height: 1;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.theme-toggle input {
+    display: none;
+}
+
+/*.etichetta {*/
+/*    position: relative;*/
+/*    display: inline-block;*/
+/*    width: 50px;*/
+/*    height: 26px;*/
+/*    background-color: #ccc;*/
+/*    border-radius: 13px;*/
+/*    transition: background-color 0.3s;*/
+/*    border: 1px solid var(--line);*/
+/*}*/
+
+/*.etichetta::before {*/
+/*    content: '';*/
+/*    position: absolute;*/
+/*    height: 20px;*/
+/*    width: 20px;*/
+/*    left: 3px;*/
+/*    bottom: 2px;*/
+/*    background-color: white;*/
+/*    border-radius: 50%;*/
+/*    transition: transform 0.3s;*/
+/*}*/
+
+/*.theme-toggle input:checked + .etichetta {*/
+/*    background-color: var(--primary);*/
+/*}*/
+
+/*.theme-toggle input:checked + .etichetta::before {*/
+/*    transform: translateX(24px);*/
+/*}*/
+
+/*body.dark-mode .etichetta {*/
+/*    background: #ebebeb;*/
+/*    border-radius: 200px;*/
+/*    box-shadow: inset 0px 5px 15px rgba(0,0,0,4), inset 0px -5px 15px rgba(255,255,255,0.4);*/
+/*    cursor: pointer;*/
+/*    transition: 1s;*/
+/*}*/
+
+/*body.dark-mode .etichetta::before {*/
+/*    background: linear-gradient(180deg, #ffcc89, #d8860b);*/
+/*    border-radius: 180px;*/
+/*    box-shadow: 0px 5px 10px rgba(0,0,0,0.2);*/
+/*}*/
+
+
+.etichetta {
+    width: 45px;
+    height: 25px;
+    position: relative;
+    display: block;
+    background: #ebebeb;
+    border-radius: 200px;
+    box-shadow: inset 0px 5px 15px rgba(0,0,0,4), inset 0px -5px 15px rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: 1s;
+}
+.etichetta:after {
+    content: "";
+    width: 23px;
+    height: 23px;
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    background: linear-gradient(180deg, #ffcc89, #d8860b);
+    border-radius: 180px;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.2);
+}
+input.Bottone {
+    visibility: hidden;
+}
+
+input.Bottone:checked + .etichetta {
+    background: #242424;
+}
+
+input.Bottone:checked + .etichetta:after {
+    left: 44px;
+    transform: translateX(-100%);
+    background: linear-gradient(180deg, #777, #3a3a3a);
+}
+
+.etichetta:active:after {
+    width: 25px;
 }
 

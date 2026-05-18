@@ -1,5 +1,7 @@
 package com.sistinf.coursehub.dto;
 
+import com.sistinf.coursehub.exception.ApiException;
+
 public class StudentRequest {
 
     public String fullName;
@@ -21,9 +23,9 @@ public class StudentRequest {
     public void setEmail(String email) {
         if (email == null || email.isEmpty()) { throw new IllegalArgumentException("L'email non può essere vuota"); }
         if (!email.contains("@")) {
-            throw new IllegalArgumentException("L'email non è valida");
+            throw new ApiException(400, "BAD_REQUEST", "email non valida");
         } else if (!email.split("@")[1].contains(".")) {
-            throw new IllegalArgumentException("L'email non è valida");
+            throw new ApiException(400, "BAD_REQUEST", "email non valida");
         }
 
         this.email = email;

@@ -7,6 +7,30 @@ const el = {
   logOutput: document.getElementById('logOutput'),
   errorContainer: document.getElementById('errorContainer')
 };
+const darkModeToggle = document.getElementById('darkModeToggle');
+
+function initDarkMode() {
+  const isDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (isDarkMode) {
+    document.body.classList.add('dark-mode');
+    darkModeToggle.checked = true;
+  } else {
+    document.body.classList.remove('dark-mode');
+    darkModeToggle.checked = false;
+  }
+}
+
+darkModeToggle.addEventListener('change', () => {
+  if (darkModeToggle.checked) {
+    document.body.classList.add('dark-mode');
+    localStorage.setItem('darkMode', 'true');
+  } else {
+    document.body.classList.remove('dark-mode');
+    localStorage.setItem('darkMode', 'false');
+  }
+});
+
+initDarkMode();
 
 function log(message, payload) {
   const line = `[${new Date().toLocaleTimeString()}] ${message}`;
