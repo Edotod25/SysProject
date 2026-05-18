@@ -28,7 +28,11 @@ public class EnrollmentService {
      * 6) Inserire enrollment ACTIVE.
      * 7) Restituire EnrollmentResponse.
      */
-    public EnrollmentResponse enroll(EnrollmentRequest request) { throw new UnsupportedOperationException("TODO"); }
+    public EnrollmentResponse enroll(EnrollmentRequest request) {
+
+
+
+    }
 
     /* TODO Step-by-step: cambiare status a CANCELLED */
     public EnrollmentResponse cancel(Long enrollmentId) { throw new UnsupportedOperationException("TODO"); }
