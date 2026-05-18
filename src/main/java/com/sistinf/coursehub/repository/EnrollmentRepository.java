@@ -25,7 +25,7 @@ public class EnrollmentRepository {
     /* TODO Step-by-step: verifica duplicato student+course */
     public boolean existsByStudentIdAndCourseId(Long studentId, Long courseId) {
 
-        String sql = "select count(*) from enrollment where student_id = ? and course_id = ?";
+        String sql = "select count(*) from enrollments where student_id = ? and course_id = ?";
 
         try {
 
@@ -49,7 +49,7 @@ public class EnrollmentRepository {
     /* TODO Step-by-step: count iscrizioni ACTIVE per corso */
     public long countByCourseIdAndStatus(Long courseId, String status) {
 
-        String sql = "select count(*) from enrollment where course_id = ? and status = ?";
+        String sql = "select count(*) from enrollments where course_id = ? and status = ?";
 
         try {
 
@@ -152,7 +152,7 @@ public class EnrollmentRepository {
     /* TODO Step-by-step: query JOIN per tabella frontend */
     public List<EnrollmentRow> findAllRows() {
 
-        String sql = "SELECT e.id, e.student_id, s.name AS student_name, e.course_id, c.name AS course_name, e.status, e.enrolled_at FROM enrollments e JOIN courses c ON e.course_id = c.id JOIN students s ON e.student_id = s.id";
+        String sql = "SELECT e.id as enrollment_id, e.student_id, s.full_name as student_name, e.course_id, c.title as course_title, e.status, e.enrolled_at FROM enrollments e JOIN students s ON e.student_id = s.id JOIN courses c ON e.course_id = c.id ORDER BY e.id";
         List<EnrollmentRow> corsi = new ArrayList<>();
 
         try {
@@ -163,11 +163,11 @@ public class EnrollmentRepository {
 
             while (rs.next()) {
                 corsi.add(new EnrollmentRow(
-                        rs.getLong("id"),
+                        rs.getLong("enrollment_id"),
                         rs.getLong("student_id"),
                         rs.getString("student_name"),
                         rs.getLong("course_id"),
-                        rs.getString("course_name"),
+                        rs.getString("course_title"),
                         rs.getString("status"),
                         rs.getTimestamp("enrolled_at").toLocalDateTime()
                 ));
@@ -268,7 +268,7 @@ public class EnrollmentRepository {
 
     /* TODO Step-by-step: COUNT iscrizioni ACTIVE */
     public long countActive() {
-        String sql = "SELECT count(*) FROM enrollments WHERE status = 'ACTIVE'";
+        String sql = "SELECT count(*) FROM enrollments WHERE status = 'active'";
 
         try {
 

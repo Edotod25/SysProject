@@ -19,7 +19,7 @@ public class    StudentRepository {
     /* TODO Step-by-step: SELECT studenti ordinati per id*/
     public List<Student> findAllOrdered() {
 
-        String sql = "SELECT * FROM student ORDER BY id";
+        String sql = "SELECT * FROM students ORDER BY id";
         List<Student> students = new ArrayList<>();
 
         try {
@@ -34,7 +34,7 @@ public class    StudentRepository {
                 student.setFullName(rs.getString("full_name"));
                 student.setEmail(rs.getString("email"));
                 student.setEnrollmentDate(rs.getDate("enrollment_date").toLocalDate());
-                student.setActive(rs.getBoolean("status"));
+                student.setActive(rs.getBoolean("active"));
 
                 students.add(student);
             }
@@ -49,7 +49,7 @@ public class    StudentRepository {
     /* TODO Step-by-step: SELECT studenti attivi ordinati per id */
     public List<Student> findActiveOrdered() {
 
-        String sql = "SELECT * FROM student WHERE status = TRUE ORDER BY id";
+        String sql = "SELECT * FROM students WHERE active = TRUE ORDER BY id";
         List<Student> students = new ArrayList<>();
 
         try {
@@ -64,7 +64,7 @@ public class    StudentRepository {
                 student.setFullName(rs.getString("full_name"));
                 student.setEmail(rs.getString("email"));
                 student.setEnrollmentDate(rs.getDate("enrollment_date").toLocalDate());
-                student.setActive(rs.getBoolean("status"));
+                student.setActive(rs.getBoolean("active"));
 
                 students.add(student);;
             }
@@ -79,7 +79,7 @@ public class    StudentRepository {
     /* TODO Step-by-step: SELECT studente per id */
     public Optional<Student> findById(Long id) {
 
-        String sql = "SELECT * FROM student WHERE id = ?";
+        String sql = "SELECT * FROM students WHERE id = ?";
 
         try {
             Connection con = dataSource.getConnection();
@@ -94,7 +94,7 @@ public class    StudentRepository {
                 student.setFullName(rs.getString("full_name"));
                 student.setEmail(rs.getString("email"));
                 student.setEnrollmentDate(rs.getDate("enrollment_date").toLocalDate());
-                student.setActive(rs.getBoolean("status"));
+                student.setActive(rs.getBoolean("active"));
 
                 return Optional.of(student);
             }
@@ -109,17 +109,16 @@ public class    StudentRepository {
     /* TODO Step-by-step: INSERT studente con chiave generata */
     public Student insert(String fullName, String email, LocalDate enrollmentDate, boolean active) {
 
-        String sql = "INSERT INTO student VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO students(full_name, email, enrollment_date, active) VALUES (?, ?, ?, ?)";
 
         try {
             Connection con = dataSource.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
+            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
             ps.setString(1, fullName);
             ps.setString(2, email);
-            ps.setDate(3, new java.sql.Date(System.currentTimeMillis()));
+            ps.setDate(3, java.sql.Date.valueOf(enrollmentDate));
             ps.setBoolean(4, active);
-            ps.setDate(5, new java.sql.Date(System.currentTimeMillis()));
             ps.executeUpdate();
 
             ResultSet rs = ps.getGeneratedKeys();
@@ -138,7 +137,7 @@ public class    StudentRepository {
     /* TODO Step-by-step: UPDATE active per id */
     public Student updateActive(Long id, boolean active) {
 
-        String sql = "UPDATE student SET status = ? WHERE id = ?";
+        String sql = "UPDATE students SET active = ? WHERE id = ?";
 
         try {
             Connection con = dataSource.getConnection();
@@ -159,7 +158,7 @@ public class    StudentRepository {
     /* TODO Step-by-step: COUNT studenti */
     public long countAll() {
 
-        String sql = "SELECT COUNT(*) FROM student";
+        String sql = "SELECT COUNT(*) FROM students";
 
         try {
 
@@ -181,7 +180,7 @@ public class    StudentRepository {
     /* TODO Step-by-step: COUNT studenti attivi */
     public long countActive() {
 
-        String sql = "SELECT COUNT(*) FROM student WHERE status = TRUE";
+        String sql = "SELECT COUNT(*) FROM students WHERE active = TRUE";
 
         try {
 

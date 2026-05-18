@@ -7,7 +7,7 @@ public final class GlobalExceptionHandler {
     private GlobalExceptionHandler() {
     }
 
-    public record ErrorResponse(int status, ApiError message) {}
+    public record ErrorResponse(int httpStatus, ApiError body) {}
 
     public static ErrorResponse toErrorResponse(Throwable throwable) {
         int httpStatus = 500;

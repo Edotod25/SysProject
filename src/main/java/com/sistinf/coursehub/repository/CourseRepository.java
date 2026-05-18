@@ -87,6 +87,7 @@ public class CourseRepository {
 
             Connection con = dataSource.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
+            ps.setLong(1, id);
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
@@ -119,7 +120,7 @@ public class CourseRepository {
             ps.setString(1, title);
             ps.setString(2, category);
             ps.setInt(3, maxSeats);
-            ps.setDate(4, new java.sql.Date(createdAt.getYear()));
+            ps.setDate(4, java.sql.Date.valueOf(createdAt));
             ps.setBoolean(5, active);
 
             ps.executeUpdate();
