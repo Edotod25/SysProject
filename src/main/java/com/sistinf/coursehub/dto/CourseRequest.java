@@ -16,6 +16,9 @@ public class CourseRequest {
     }
 
     public void setTitle(String title) {
+        if (title == null || title.isEmpty()) {
+            throw new IllegalArgumentException("title non può essere null o vuoto");
+        }
         this.title = title;
     }
 
@@ -24,6 +27,9 @@ public class CourseRequest {
     }
 
     public void setCategory(String category) {
+        if (category == null || category.isEmpty()) {
+            throw new IllegalArgumentException("category non può essere null o vuota");
+        }
         this.category = category;
     }
 

@@ -1,12 +1,29 @@
 package com.sistinf.coursehub.dto;
 
 public class EnrollmentRequest {
-    /*
-     * TODO Step-by-step
-     * 1) Aggiungere getter/setter.
-     * 2) Validare presenza studentId e courseId.
-     * 3) Validare valori positivi.
-     */
+
     public Long studentId;
     public Long courseId;
+
+    public Long getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(Long studentId) {
+        if (studentId == null || studentId <= 0) {
+            throw new IllegalArgumentException("Errore nell'inserimento di studentId");
+        }
+        this.studentId = studentId;
+    }
+
+    public Long getCourseId() {
+        return courseId;
+    }
+
+    public void setCourseId(Long courseId) {
+        if (courseId == null || courseId <= 0) {
+            throw new IllegalArgumentException("Errore nell'inserimento di courseId");
+        }
+        this.courseId = courseId;
+    }
 }
