@@ -1,17 +1,27 @@
 package com.sistinf.coursehub.exception;
 
+import java.time.LocalDateTime;
+import java.util.Map;
+
 public final class GlobalExceptionHandler {
     private GlobalExceptionHandler() {
     }
 
-    /*
-     * TODO Step-by-step
-     * 1) Ricevere Throwable.
-     * 2) Mappare ApiException -> status personalizzato.
-     * 3) Mappare errori generici -> 500.
-     * 4) Restituire coppia (httpStatus + ApiError).
-     */
-    public static Object toErrorResponse(Throwable throwable) {
-        throw new UnsupportedOperationException("TODO: implementare GlobalExceptionHandler");
+    public static Map<String, Object> toErrorResponse(Throwable throwable) {
+        int httpStatus = 500;
+        String errorType = "INTERNAL_SERVER_ERROR";
+        String message = "Errore interno al server";
+
+        if (throwable instanceof ApiException e) {
+            httpStatus = e.getStatus();
+            errorType = e.getError();
+            message = e.getMessage();
+        } else {
+            message = throwable.getMessage() != null ? throwable.getMessage() : "Errore sconosciuto";
+        }
+
+        ApiError apiError = new ApiError(LocalDateTime.now(), httpStatus, errorType , message);
+
+        return Map.of("status", httpStatus,"body", apiError);
     }
 }

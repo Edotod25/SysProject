@@ -1,14 +1,25 @@
 package com.sistinf.coursehub.exception;
 
 public class ApiException extends RuntimeException {
-    /*
-     * TODO Step-by-step
-     * 1) Aggiungere campi status/error.
-     * 2) Aggiungere costruttore completo.
-     * 3) Aggiungere getter.
-     */
-    public ApiException(String message) {
+    private final int status;
+    private final String error;
+
+    public ApiException(int status, String error, String message) {
         super(message);
-        throw new UnsupportedOperationException("TODO: implementare ApiException completa");
+        this.status = status;
+        this.error = error;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    @Override
+    public String getMessage() {
+        return super.getMessage();
     }
 }
