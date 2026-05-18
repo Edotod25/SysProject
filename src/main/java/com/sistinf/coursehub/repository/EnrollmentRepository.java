@@ -129,6 +129,37 @@ public class EnrollmentRepository {
         return Optional.empty();
     }
 
+    /* TODO Step-by-step: find enrollment by student_id */
+    public List<Enrollment> findByStudentId(Long student_id) {
+
+        String sql = "SELECT * FROM enrollments WHERE student_id = ?";
+        List<Enrollment> enrollments = new ArrayList<>();
+
+        try {
+
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setLong(1, student_id);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+
+                enrollments.add(new Enrollment(
+                        rs.getLong("id"),
+                        rs.getLong("student_id"),
+                        rs.getLong("course_id"),
+                        rs.getTimestamp("enrolled_at").toLocalDateTime(),
+                        EnrollmentStatus.fromJson(rs.getString("status")) ) );
+
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return enrollments;
+    }
+
     /* TODO Step-by-step: update status enrollment */
     public Enrollment updateStatus(Long id, String newStatus) {
 
@@ -242,6 +273,26 @@ public class EnrollmentRepository {
         }
 
         return corsi;
+    }
+
+    /* TODO Step-by-step: cambiare status a CANCELLED da student_id*/
+    public Optional<Enrollment> updateEnrollment(Long studentId, String newStatus) {
+
+        String sql = "UPDATE enrollments SET status = ? WHERE student_id = ?";
+
+        try {
+
+            Connection con = dataSource.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, newStatus);
+            ps.setLong(2, studentId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return findById(studentId).isPresent() ? findById(studentId) : Optional.empty();
     }
 
     /* TODO Step-by-step: COUNT iscrizioni */

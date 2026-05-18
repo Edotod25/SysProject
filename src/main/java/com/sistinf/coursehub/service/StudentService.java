@@ -10,9 +10,14 @@ import java.util.List;
 
 public class StudentService {
     private final StudentRepository studentRepository;
+    private EnrollmentService enrollmentService;
 
     public StudentService(StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+    }
+
+    public void setEnrollment(EnrollmentService enrollmentService) {
+        this.enrollmentService = enrollmentService;
     }
 
     /* TODO Step-by-step: recuperare tutti gli studenti ordinati */
@@ -61,6 +66,7 @@ public class StudentService {
     /* TODO Step-by-step: disattivare studente */
     public Student disable(Long id) {
 
+        enrollmentService.cancelByStudentId(id);
         return studentRepository.updateActive(id, false);
 
     }

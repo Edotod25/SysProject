@@ -74,7 +74,7 @@ public class EnrollmentService {
 
         Enrollment cancelledEnrollment = enrollmentRepository.updateStatus(
                 enrollmentId,
-                EnrollmentStatus.CANCELLED.name().toLowerCase()
+                EnrollmentStatus.CANCELLED.name()
         );
 
         return new EnrollmentResponse(
@@ -83,6 +83,18 @@ public class EnrollmentService {
                 cancelledEnrollment.getCourseId(),
                 cancelledEnrollment.getStatus().toString()
         );
+    }
+
+    /* TODO Step-by-step: cambiare status a CANCELLED con student_ID*/
+    public void cancelByStudentId(Long studentId) {
+
+        List<Enrollment> enrollment = enrollmentRepository.findByStudentId(studentId);
+
+        if (enrollment.isEmpty()) {
+            return;
+        }
+
+        enrollment.forEach(e -> {enrollmentRepository.updateStatus(e.getId(), EnrollmentStatus.CANCELLED.name());});
     }
 
     /* TODO Step-by-step: elenco completo joinato */

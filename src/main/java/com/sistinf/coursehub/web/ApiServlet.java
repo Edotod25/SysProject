@@ -83,6 +83,7 @@ public class ApiServlet extends HttpServlet {
         Matcher mDisable = STUDENT_DISABLE.matcher(path);
         if ("PATCH".equals(method) && mDisable.matches()) {
             writeJson(resp, 200, studentController.disable(Long.parseLong(mDisable.group(1))));
+            //writeJson(resp, 200, enrollmentController.cancel(Long.parseLong(mDisable.group(1))));
             return;
         }
 

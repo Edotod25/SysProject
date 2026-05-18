@@ -31,6 +31,7 @@ public class CourseHubApplication {
         StudentService studentService = new StudentService(studentRepository);
         CourseService courseService = new CourseService(courseRepository);
         EnrollmentService enrollmentService = new EnrollmentService(enrollmentRepository, studentService, courseService);
+        studentService.setEnrollment(enrollmentService);
 
         StudentController studentController = new StudentController(studentService);
         CourseController courseController = new CourseController(courseService);
