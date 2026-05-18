@@ -12,7 +12,6 @@ Completare il progetto **CourseHub**, una piattaforma semplice per gestire:
 
 ## Vincoli
 - Linguaggio: Java 17+
-- Framework: Spring Boot
 - DB: H2 (modalità Oracle)
 - Tempo massimo: 5 ore
 - NON E' AMMESSO l'utilizzo di AI o LLM (ChatGPT, Claude, Gemini, ecc...)
