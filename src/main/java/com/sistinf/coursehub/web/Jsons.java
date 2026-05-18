@@ -1,13 +1,16 @@
 package com.sistinf.coursehub.web;
 
-public final class Jsons {
-    private Jsons() {
-    }
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
-    /*
-     * TODO Step-by-step
-     * 1) Creare ObjectMapper statico.
-     * 2) Registrare JavaTimeModule con registerModule(new JavaTimeModule()).
-     * 3) Disabilitare la serializzazione delle date in timestamp numerico
-     */
+public final class Jsons {
+
+    private static final ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule()).disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+
+    private Jsons() {}
+
+    public static ObjectMapper getMapper() {
+        return mapper;
+    }
 }
